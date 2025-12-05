@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seblak Maknyuzz - Order Online</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; background: #fbe9e7; }
+    header { background: #ff3d00; color: #fff; padding: 25px; text-align: center; }
+    header h1 { margin: 0; font-size: 32px; }
+    .container { padding: 20px; max-width: 900px; margin: auto; }
+
+    /* Produk */
+    .products { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+    .product { background: #fff; border-radius: 12px; padding: 15px; box-shadow: 0 3px 8px rgba(0,0,0,0.15); transition: 0.2s; }
+    .product:hover { transform: scale(1.03); }
+    .product img { width: 100%; border-radius: 12px; }
+    .product h3 { margin-top: 10px; font-size: 20px; color: #d84315; }
+    .product p { margin: 5px 0; font-weight: bold; }
+    .product button { width: 100%; padding: 12px; background: #ff3d00; border: none; color: #fff; border-radius: 10px; cursor: pointer; font-size: 16px; }
+
+    /* Keranjang */
+    #cartBox { background: #ffffff; padding: 20px; margin-top: 30px; border-radius: 12px; box-shadow: 0 3px 8px rgba(0,0,0,0.15); }
+    #cartBox h2 { margin-top: 0; color: #bf360c; }
+    #cartList li { margin-bottom: 5px; }
+    #orderBtn { padding: 14px; background: #2e7d32; border: none; color: #fff; width: 100%; margin-top: 15px; border-radius: 10px; cursor: pointer; font-size: 18px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Seblak Maknyuzz</h1>
+    <p>Pesan seblak favoritmu, tinggal klik!</p>
+  </header>
+
+  <div class="container">
+    <h2>Menu Seblak Maknyuzz</h2>
+    <div class="products">
+      <div class="product">
+        <img src="https://via.placeholder.com/220" alt="Seblak Original" />
+        <h3>Seblak Original</h3>
+        <p>Rp 10.000</p>
+        <button onclick="addToCart('Seblak Original', 10000)">Tambah ke Keranjang</button>
+      </div>
+      <div class="product">
+        <img src="https://via.placeholder.com/220" alt="Seblak Ceker" />
+        <h3>Seblak Ceker</h3>
+        <p>Rp 15.000</p>
+        <button onclick="addToCart('Seblak Ceker', 15000)">Tambah ke Keranjang</button>
+      </div>
+      <div class="product">
+        <img src="https://via.placeholder.com/220" alt="Seblak Komplit" />
+        <h3>Seblak Komplit</h3>
+        <p>Rp 20.000</p>
+        <button onclick="addToCart('Seblak Komplit', 20000)">Tambah ke Keranjang</button>
+      </div>
+    </div>
+
+    <div id="cartBox">
+      <h2>Keranjang Belanja</h2>
+      <ul id="cartList"></ul>
+      <h3>Total: Rp <span id="totalPrice">0</span></h3>
+      <button id="orderBtn" onclick="makeOrder()">Buat Nota & Pesan via WhatsApp</button>
+    </div>
+  </div>
+
+  <script>
+    let cart = [];
+
+    function addToCart(name, price) {
+      cart.push({ name, price });
+      updateCart();
+    }
+
+    function updateCart() {
+      const cartList = document.getElementById('cartList');
+      cartList.innerHTML = '';
+      let total = 0;
+
+      cart.forEach(item => {
+        const li = document.createElement('li');
+        li.textContent = item.name + ' - Rp ' + item.price.toLocaleString();
+        cartList.appendChild(li);
+        total += item.price;
+      });
+
+      document.getElementById('totalPrice').innerText = total.toLocaleString();
+    }
+
+    function makeOrder() {
+      if (cart.length === 0) return alert('Keranjang masih kosong!');
+
+      let nota = '🧾 *Nota Pemesanan Seblak Maknyuzz*%0A%0A';
+      cart.forEach(item => {
+        nota += `• ${item.name} - Rp ${item.price.toLocaleString()}%0A`;
+      });
+
+      let total = cart.reduce((acc, item) => acc + item.price, 0);
+      nota += `%0ATotal: *Rp ${total.toLocaleString()}*%0A%0ASiap diproses kak 🙏🔥`;
+
+      window.open(`https://wa.me/6280000000000?text=${nota}`, '_blank');
+    }
+  </script>
+</body>
+</html>
